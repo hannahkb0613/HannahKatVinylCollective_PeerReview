@@ -22,10 +22,10 @@ This is an **ASP.NET Core MVC prototype** of the Vinyl Collective e-store. The o
 
 ## Screenshots
 
-![Home](screenshots/image01.png)
-![Catalog](screenshots/image02.png)
-![Cart](screenshots/image04.png)
-![Manage Albums](screenshots/image03.png)
+![Home](Screenshots/image01.png)
+![Catalog](Screenshots/image02.png)
+![Cart](Screenshots/image04.png)
+![Manage Albums](Screenshots/image03.png)
 
 ---
 
