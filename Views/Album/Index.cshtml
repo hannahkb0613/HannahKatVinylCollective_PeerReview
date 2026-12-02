@@ -1,0 +1,42 @@
+@*
+    Name: Hannah Bauer
+    Date: 11/30/2026
+    File: Vinyl Collective MVC Prototype
+*@
+
+@model List<Album>
+@{
+    ViewBag.Title = "Manage Albums";
+    ViewBag.Subhead = "Manage Albums";
+}
+
+<div class="mb-3">
+    <a asp-action="Add" class="btn btn-purple">+ Add Album</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var album in Model)
+        {
+            <tr>
+                <td>@album.Title</td>
+                <td>@album.Category?.Name</td>
+                <td>@album.Price?.ToString("$0.00")</td>
+                <td>
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" name="id" value="@album.AlbumId" />
+                        <button type="submit" class="btn btn-purple btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

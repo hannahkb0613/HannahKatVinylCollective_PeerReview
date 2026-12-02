@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title | Hannah Kat's Vinyl Collective</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container site">
+        <header class="d-flex align-items-center gap-3 my-3">
+            <a asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo.png" alt="Hannah Kat's Vinyl Collective logo" class="logo" />
+            </a>
+            <nav class="nav-bar flex-grow-1 d-flex justify-content-around">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Catalog" asp-action="Index">Catalog</a>
+                <a asp-controller="Album" asp-action="Index">Manage Albums</a>
+                <a asp-controller="Cart" asp-action="Index">Cart (@(new Cart(Context.Session).Count))</a>
+            </nav>
+        </header>
+
+        @if (TempData.Keys.Contains("message"))
+        {
+            <div class="message">@TempData["message"]</div>
+        }
+
+        <main class="page-card">
+            @if (!string.IsNullOrEmpty(ViewData["Subhead"]?.ToString()))
+            {
+                <h2 class="subhead">@ViewBag.Subhead</h2>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; @DateTime.Now.Year Hannah Kat's Vinyl Collective</p>
+    </footer>
+</body>
+</html>

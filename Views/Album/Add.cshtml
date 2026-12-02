@@ -1,0 +1,41 @@
+@*
+    Name: Hannah Bauer
+    Date: 11/30/2026
+    File: Vinyl Collective MVC Prototype
+*@
+
+@model AlbumViewModel
+@{
+    ViewBag.Title = "Add Album";
+    ViewBag.Subhead = "Add Album";
+}
+
+<form asp-action="Add" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Album.Title" class="form-label">Title</label>
+        <input asp-for="Album.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Album.CategoryId" class="form-label">Category</label>
+        <select asp-for="Album.CategoryId" class="form-select"
+                asp-items="@(new SelectList(Model.Categories, "CategoryId", "Name"))">
+            <option value="0"></option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Album.Price" class="form-label">Price</label>
+        <input asp-for="Album.Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Album.ImageUrl" class="form-label">Image path (optional)</label>
+        <input asp-for="Album.ImageUrl" class="form-control" placeholder="/images/store/image1.png" />
+    </div>
+
+    <button type="submit" class="btn btn-purple">Save</button>
+    <a asp-action="Index" class="btn btn-light border">Cancel</a>
+</form>

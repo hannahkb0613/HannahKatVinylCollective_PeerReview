@@ -1,0 +1,38 @@
+@*
+    Name: Hannah Bauer
+    Date: 11/30/2026
+    File: Vinyl Collective MVC Prototype
+*@
+
+@model List<Album>
+@{
+    ViewBag.Title = "Home";
+}
+
+<div class="row align-items-center mb-4">
+    <div class="col-md-7">
+        <h1>Welcome to Hannah Kat's Vinyl Collective</h1>
+        <p>
+            Your music destination for all things vinyl. Browse new, second hand,
+            antique, signed, and exclusive records, from oldies to today's top hits.
+        </p>
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-purple">Shop the Catalog</a>
+    </div>
+    <div class="col-md-5 text-center">
+        <img src="~/images/home.png" alt="Record store" class="img-fluid rounded-4" />
+    </div>
+</div>
+
+<h3 class="subhead">New Arrivals</h3>
+<div class="row">
+    @foreach (var album in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 text-center p-3">
+                <img src="@(album.ImageUrl ?? "/images/logo.png")" alt="@album.Title" class="card-img-top album-img" />
+                <h6 class="mt-2">@album.Title</h6>
+                <p class="price mb-0">@album.Price?.ToString("$0.00")</p>
+            </div>
+        </div>
+    }
+</div>
