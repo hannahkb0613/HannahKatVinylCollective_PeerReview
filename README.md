@@ -4,6 +4,10 @@
 
 ---
 
+## See the wireframe here https://github.com/hannahkb0613/hannahkat-vinyl-ui-wireframe
+
+---
+
 ## About
 
 *Note: Hannah Kat's Vinyl Collective is a fictional business created for a web development project; the details below are made up to give the site a realistic context.*
